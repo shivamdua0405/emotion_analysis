@@ -1,15 +1,34 @@
-# Video Emotion Analysis System 🎭
+# Multi-Face Video Emotion Analysis System 🎭
 
-A comprehensive emotion analysis system that tracks a character throughout a video and analyzes their emotional states over time. Built for NLP final year college project.
+A state-of-the-art emotion analysis system that tracks multiple people throughout a video and analyzes their emotional states using both facial expressions and audio cues. Built for final year NLP/Computer Vision project.
 
-## Features
+## 🌟 Key Features
 
-- **Character Detection**: Automatically identifies the main character from the first scene
-- **Face Tracking**: Tracks the selected character throughout the entire video using face embeddings
-- **Emotion Analysis**: Detects 7 emotions (happy, sad, angry, fear, surprise, disgust, neutral)
-- **Timeline Generation**: Creates timestamped emotion segments (e.g., "0:01-5:30: happy, 6:00-12:23: angry")
-- **Interactive UI**: Streamlit-based web interface with video player and emotion visualizations
+### Face-Based Analysis
+- **Multi-Face Selection**: Manually select and track multiple people simultaneously
+- **Advanced Face Detection**: RetinaFace/MTCNN/SSD/OpenCV backends (choose accuracy vs speed)
+- **Robust Tracking**: FaceNet embeddings for identity consistency across frames
+- **Emotion Recognition**: 7-class emotion detection (happy, sad, angry, fear, surprise, disgust, neutral)
+- **Temporal Smoothing**: Majority-vote smoothing for stable predictions
+- **Timeline Generation**: Timestamped emotion segments for each person
+
+### Audio-Based Analysis ⭐ NEW
+- **Speech Emotion Recognition**: State-of-the-art Wav2Vec2 transformer model
+- **Music Mood Analysis**: Arousal-valence mapping with acoustic features
+- **Audio-Visual Fusion**: Confidence-weighted combination of face and audio emotions
+- **Fallback Support**: Audio analysis when faces are off-screen or occluded
+
+### Multi-Face Coherence Analysis 🎯 UNIQUE
+- **Agreement Metrics**: Measure emotional consistency across multiple people
+- **Temporal Coherence**: Track group emotional synchrony over time
+- **Validation Proxy**: Use coherence as an accuracy indicator (people in shared contexts show similar emotions)
+
+### User Interface
+- **Interactive UI**: Modern Streamlit-based web interface
+- **Large File Support**: Upload videos up to 2GB
+- **Real-time Visualization**: Plotly charts for emotion timelines, distributions, and coherence
 - **Export Options**: JSON and CSV export for further analysis
+- **Face-Audio Comparison**: Cross-modal validation of detected emotions
 
 ## System Architecture
 
@@ -36,18 +55,77 @@ emotion_analysis/
 - **UI Framework**: Streamlit with Plotly visualizations
 - **Deep Learning**: TensorFlow/Keras (CPU-optimized)
 
+## 🚀 Quick Start
+
+**📖 For complete installation instructions, see [SETUP.md](SETUP.md)**
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/shivamdua0405/emotion_analysis.git
+cd emotion_analysis
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run the app
+streamlit run src/ui/multi_face_app.py --server.port 8502
+```
+
+Open browser to `http://localhost:8502` and upload a video!
+
+## System Architecture
+
+```
+emotion_analysis/
+├── src/
+│   ├── detection/          # Face detection (RetinaFace, MTCNN, SSD, OpenCV)
+│   ├── tracking/           # Face tracking using FaceNet embeddings
+│   ├── emotion/            # Emotion analysis + coherence metrics
+│   ├── audio/              # Speech & music emotion analysis (V2 = SOTA)
+│   ├── video/              # Video processing utilities
+│   └── ui/                 # Streamlit applications
+│       ├── multi_face_app.py   # ⭐ Main app (multi-face + audio)
+│       └── app.py              # Legacy single-face app
+├── videos/                 # Place your video files here
+├── .streamlit/             # Streamlit config (2GB upload limit)
+├── requirements.txt        # All dependencies
+├── SETUP.md               # 📋 Complete installation guide
+└── README.md              # This file
+```
+
+## Technology Stack
+
+### Face Analysis
+- **Detection**: DeepFace with multiple backends (RetinaFace ⭐, MTCNN, SSD, OpenCV)
+- **Tracking**: FaceNet embeddings (128-D vectors, cosine similarity)
+- **Emotion**: DeepFace emotion model (7-class CNN)
+
+### Audio Analysis (State-of-the-Art)
+- **Speech Emotion**: Wav2Vec2 transformer (ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition)
+- **Music Mood**: Arousal-valence model with comprehensive acoustic features
+- **Audio Processing**: librosa, soundfile, MoviePy + bundled FFmpeg
+
+### Infrastructure
+- **Video Processing**: OpenCV (2 fps sampling for efficiency)
+- **UI Framework**: Streamlit with Plotly visualizations
+- **Deep Learning**: TensorFlow 2.13, PyTorch 2.0 (CPU-optimized)
+
 ## Installation
 
 ### Prerequisites
 
-- Python 3.8 or higher
-- Windows OS
+- Python 3.11 (recommended) or 3.8+
+- Any OS (Windows/Linux/macOS)
 - No GPU required (CPU-optimized)
+- ~5GB disk space for dependencies + models
 
-### Setup Steps
+### Quick Install
 
-1. **Clone or navigate to the project directory**:
-   ```powershell
+```bash
+pip install -r requirements.txt
+```
+
+**📖 For detailed installation troubleshooting, see [SETUP.md](SETUP.md)**
    cd c:\emotion_analysis
    ```
 
