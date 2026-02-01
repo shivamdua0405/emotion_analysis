@@ -1,0 +1,23 @@
+{
+  "total_segments": 2,
+  "segments": [
+    {
+      "emotion": "neutral",
+      "start_time": "00:00",
+      "end_time": "00:09",
+      "start_seconds": 0.48,
+      "end_seconds": 9.6,
+      "duration_seconds": 9.12,
+      "confidence": 0.8029999732971191
+    },
+    {
+      "emotion": "fear",
+      "start_time": "00:09",
+      "end_time": "00:28",
+      "start_seconds": 9.6,
+      "end_seconds": 28.32,
+      "duration_seconds": 18.72,
+      "confidence": 0.8479999899864197
+    }
+  ]
+}

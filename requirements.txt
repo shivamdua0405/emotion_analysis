@@ -1,0 +1,37 @@
+# Core libraries
+deepface>=0.0.93
+opencv-python>=4.8.0
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+
+# UI Framework
+streamlit>=1.28.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.0.0
+
+# Deep Learning (CPU-optimized)
+tensorflow>=2.13.0,<2.14.0
+keras>=2.13.0,<2.14.0
+
+# Image processing
+Pillow>=10.0.0
+
+# Utilities
+tqdm>=4.66.0
+
+# Audio Processing (State-of-the-Art)
+librosa>=0.10.0
+soundfile>=0.12.0
+pydub>=0.25.0
+moviepy>=1.0.3
+imageio-ffmpeg>=0.5.0
+
+# Speech Emotion Recognition (Transformer-based)
+transformers>=4.35.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Face Detection (RetinaFace)
+retina-face>=0.0.17

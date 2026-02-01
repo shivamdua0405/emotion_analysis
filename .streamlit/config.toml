@@ -1,0 +1,7 @@
+[server]
+maxUploadSize = 2048
+enableCORS = false
+headless = true
+
+[browser]
+gatherUsageStats = false
